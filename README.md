@@ -22,7 +22,7 @@ node build.mjs <that directory> fin gen  # only these
 python3 -m http.server -d dist
 ```
 
-You need the `nsh` CLI 0.11.1, Rust with the `wasm32-unknown-unknown` target, and a clang that can target WebAssembly.
+You need the `nsh` CLI 0.12.0, Rust with the `wasm32-unknown-unknown` target, and a clang that can target WebAssembly.
 Apple's clang cannot. On macOS, install LLVM with Homebrew and point the build at it:
 
 ```sh
