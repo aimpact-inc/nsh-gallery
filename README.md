@@ -12,6 +12,9 @@ The galleries of four [Native Shell (NSH)](https://github.com/longbridge/nsh) UI
 Nothing here is a copy: each page is the library's own example, packaged with `nsh package --target web`. Every page
 has an address, such as `#fin/workbench`.
 
+The language button switches the frame and passes `?lang=en` or `?lang=zh` to the page. fin-ui and gen-ui pages follow it;
+NSH Design, Dev UI and the fin-ui Workbench are in English only.
+
 ## Build
 
 Put checkouts of the four repositories in one directory, then:
