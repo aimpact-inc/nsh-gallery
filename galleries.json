@@ -7,7 +7,7 @@
   },
   {
     "id": "fin", "repo": "fin-ui", "dir": "examples/gallery",
-    "name": "fin-ui",
+    "name": "Fin UI",
     "about": { "en": "Charts and cards for finance", "zh": "金融组件：图表与卡片" },
     "pages": [
       { "id": "workbench", "entry": "Workbench.tsx", "name": { "en": "Workbench", "zh": "K 线工作台" } },
@@ -24,7 +24,7 @@
   },
   {
     "id": "gen", "repo": "gen-ui", "dir": "examples/streaming",
-    "name": "gen-ui",
+    "name": "Gen UI",
     "about": { "en": "Interfaces that stream in from a model", "zh": "AI 流式生成组件（离线回放）" },
     "pages": [{ "id": "index", "entry": ".", "name": { "en": "Streaming report", "zh": "流式报告" } }]
   },
