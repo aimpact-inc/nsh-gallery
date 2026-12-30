@@ -35,7 +35,8 @@ function render() {
   $("loading").textContent = words[language].loading;
   document.querySelectorAll("nav [aria-current]").forEach(a => a.scrollIntoView({ block: "nearest", inline: "nearest" }));
 
-  const src = `${gallery.id}/${page.id}.html`;
+  // A page that has both languages reads its own from the address.
+  const src = `${gallery.id}/${page.id}.html?lang=${language}`;
   if ($("stage").dataset.src === src) return;
   $("stage").dataset.src = src;
   $("stage").title = `${gallery.name}: ${page.name[language]}`;
