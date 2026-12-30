@@ -17,18 +17,23 @@ concurrency:
 
 jobs:
   build:
+    name: Build ${{ matrix.id }}
+    strategy:
+      matrix:
+        include:
+          - { id: design, repo: nsh-design }
+          - { id: fin, repo: fin-ui }
+          # A pure Rust app: nsh also compiles it for the desktop, which links GTK.
+          - { id: gen, repo: gen-ui, packages: libgtk-4-dev }
+          - { id: dev, repo: nsh-dev-ui }
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
-        with: { repository: aimpact-inc/nsh-design, path: sources/nsh-design }
-      - uses: actions/checkout@v7
-        with: { repository: aimpact-inc/fin-ui, path: sources/fin-ui }
-      - uses: actions/checkout@v7
-        with: { repository: aimpact-inc/gen-ui, path: sources/gen-ui }
-      - uses: actions/checkout@v7
-        with: { repository: aimpact-inc/nsh-dev-ui, path: sources/nsh-dev-ui }
+        with:
+          repository: aimpact-inc/${{ matrix.repo }}
+          path: sources/${{ matrix.repo }}
       - uses: actions/setup-node@v6
         with: { node-version: 24 }
       - uses: actions/cache@v6
@@ -38,8 +43,8 @@ jobs:
             ~/.cargo/git/db
             ~/.nsh/builds
             ~/.nsh/target
-          key: ${{ runner.os }}-gallery-${{ hashFiles('sources/*/examples/*/nsh.lock') }}
-          restore-keys: ${{ runner.os }}-gallery-
+          key: ${{ runner.os }}-${{ matrix.id }}-${{ hashFiles('sources/*/examples/*/nsh.lock', 'sources/*/examples/*/Cargo.lock') }}
+          restore-keys: ${{ runner.os }}-${{ matrix.id }}-
       - name: Install NSH 0.11.1
         run: |
           archive="$RUNNER_TEMP/nsh.tar.gz"
@@ -52,15 +57,19 @@ jobs:
       - name: Install the native and WebAssembly toolchains
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq clang libclang-dev llvm pkg-config
-          for source in sources/*/; do (cd "$source" && rustup target add wasm32-unknown-unknown); done
-      - run: node build.mjs sources
+          sudo apt-get install -y -qq clang libclang-dev llvm pkg-config ${{ matrix.packages }}
+          cd sources/${{ matrix.repo }} && rustup target add wasm32-unknown-unknown
+      - run: node build.mjs sources ${{ matrix.id }}
         env:
           CC_wasm32_unknown_unknown: clang
           AR_wasm32_unknown_unknown: llvm-ar
-      - uses: actions/upload-pages-artifact@v5
-        with: { path: dist }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gallery-${{ matrix.id }}
+          path: dist
+          retention-days: 7
 
+  # One library that fails to build keeps the site as it was, rather than publishing it without that library.
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -71,5 +80,12 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: gallery-*
+          path: dist
+          merge-multiple: true
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: dist }
       - id: deployment
         uses: actions/deploy-pages@v5
