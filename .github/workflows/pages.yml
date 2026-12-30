@@ -1,0 +1,75 @@
+name: Gallery
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Mondays, to pick up what the four libraries merged during the week.
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with: { repository: aimpact-inc/nsh-design, path: sources/nsh-design }
+      - uses: actions/checkout@v7
+        with: { repository: aimpact-inc/fin-ui, path: sources/fin-ui }
+      - uses: actions/checkout@v7
+        with: { repository: aimpact-inc/gen-ui, path: sources/gen-ui }
+      - uses: actions/checkout@v7
+        with: { repository: aimpact-inc/nsh-dev-ui, path: sources/nsh-dev-ui }
+      - uses: actions/setup-node@v6
+        with: { node-version: 24 }
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            ~/.nsh/builds
+            ~/.nsh/target
+          key: ${{ runner.os }}-gallery-${{ hashFiles('sources/*/examples/*/nsh.lock') }}
+          restore-keys: ${{ runner.os }}-gallery-
+      - name: Install NSH 0.11.1
+        run: |
+          archive="$RUNNER_TEMP/nsh.tar.gz"
+          dest="$RUNNER_TEMP/nsh"
+          mkdir -p "$dest"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/longbridge/nsh/releases/download/v0.11.1/nsh-linux-x86_64.tar.gz
+          echo "2458511b198e31e2c561a5ca4ac34bc84d0f4bcf3359eff6980d3c23385087b5  $archive" | sha256sum -c -
+          tar -xzf "$archive" -C "$dest"
+          dirname "$(find "$dest" -type f -name nsh -print -quit)" >> "$GITHUB_PATH"
+      - name: Install the native and WebAssembly toolchains
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang libclang-dev llvm pkg-config
+          for source in sources/*/; do (cd "$source" && rustup target add wasm32-unknown-unknown); done
+      - run: node build.mjs sources
+        env:
+          CC_wasm32_unknown_unknown: clang
+          AR_wasm32_unknown_unknown: llvm-ar
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: dist }
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

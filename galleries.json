@@ -1,0 +1,37 @@
+[
+  {
+    "id": "design", "repo": "nsh-design", "dir": "examples/gallery",
+    "name": "NSH Design",
+    "about": { "en": "Controls, icons, type and themes", "zh": "基础组件：控件、图标、字体和主题" },
+    "pages": [{ "id": "index", "entry": "App.tsx", "name": { "en": "Gallery", "zh": "组件" } }]
+  },
+  {
+    "id": "fin", "repo": "fin-ui", "dir": "examples/gallery",
+    "name": "fin-ui",
+    "about": { "en": "Charts and cards for finance", "zh": "金融组件：图表与卡片" },
+    "pages": [
+      { "id": "workbench", "entry": "Workbench.tsx", "name": { "en": "Workbench", "zh": "K 线工作台" } },
+      { "id": "research", "entry": "Research.tsx", "name": { "en": "Research", "zh": "投研" } },
+      { "id": "portfolio", "entry": "Portfolio.tsx", "name": { "en": "Portfolio", "zh": "资产管理" } },
+      { "id": "backtest", "entry": "Backtest.tsx", "name": { "en": "Backtest", "zh": "回测" } },
+      { "id": "options", "entry": "Options.tsx", "name": { "en": "Options", "zh": "期权" } },
+      { "id": "warrants", "entry": "Warrants.tsx", "name": { "en": "Warrants", "zh": "窝轮牛熊证" } },
+      { "id": "bonds", "entry": "Bonds.tsx", "name": { "en": "Bonds", "zh": "债券" } },
+      { "id": "calendar", "entry": "Calendar.tsx", "name": { "en": "Calendar", "zh": "财经日历" } },
+      { "id": "ledger", "entry": "Ledger.tsx", "name": { "en": "Tables", "zh": "表格" } },
+      { "id": "all", "entry": "App.tsx", "name": { "en": "More components", "zh": "更多组件" } }
+    ]
+  },
+  {
+    "id": "gen", "repo": "gen-ui", "dir": "examples/streaming",
+    "name": "gen-ui",
+    "about": { "en": "Interfaces that stream in from a model", "zh": "AI 流式生成组件（离线回放）" },
+    "pages": [{ "id": "index", "entry": ".", "name": { "en": "Streaming report", "zh": "流式报告" } }]
+  },
+  {
+    "id": "dev", "repo": "nsh-dev-ui", "dir": "examples/gallery",
+    "name": "Dev UI",
+    "about": { "en": "Workflows, whiteboards and developer tools", "zh": "开发组件：工作流、白板和开发者工具" },
+    "pages": [{ "id": "index", "entry": "App.tsx", "name": { "en": "Gallery", "zh": "组件" } }]
+  }
+]

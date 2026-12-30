@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NSH UI gallery</title>
+<meta name="description" content="Run the NSH Design, fin-ui, gen-ui and Dev UI component galleries in the browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>NSH UI</h1>
+  <nav id="galleries" aria-label="Libraries"></nav>
+  <a id="source" target="_blank" rel="noopener">GitHub</a>
+  <button id="language" type="button"></button>
+</header>
+<div id="bar">
+  <p id="about"></p>
+  <nav id="pages" aria-label="Pages"></nav>
+</div>
+<main>
+  <p id="loading" role="status"></p>
+  <iframe id="stage" title="Gallery" allow="clipboard-write"></iframe>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
