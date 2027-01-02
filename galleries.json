@@ -3,12 +3,16 @@
     "id": "design", "repo": "nsh-design", "dir": "examples/gallery",
     "name": "NSH Design",
     "about": { "en": "Controls, icons, type and themes", "zh": "基础组件：控件、图标、字体和主题" },
+    "entryNote": { "en": "Shared Rust components · Native Rust consumer source", "zh": "共用 Rust 组件 · 原生 Rust 使用示例源码" },
+    "consumerSource": "examples/gallery-rs/src/lib.rs",
     "pages": [{ "id": "index", "entry": "App.tsx", "name": { "en": "Gallery", "zh": "组件" } }]
   },
   {
     "id": "fin", "repo": "fin-ui", "dir": "examples/gallery",
     "name": "Fin UI",
     "about": { "en": "Charts and cards for finance", "zh": "金融组件：图表与卡片" },
+    "entryNote": { "en": "Shared Rust finance components · Rust catalog test source", "zh": "共用 Rust 金融组件 · Rust 目录测试源码" },
+    "consumerSource": "catalog/rust/tests/surface.rs",
     "pages": [
       { "id": "workbench", "entry": "Workbench.tsx", "name": { "en": "Workbench", "zh": "K 线工作台" } },
       { "id": "research", "entry": "Research.tsx", "name": { "en": "Research", "zh": "投研" } },
@@ -26,12 +30,15 @@
     "id": "gen", "repo": "gen-ui", "dir": "examples/streaming",
     "name": "Gen UI",
     "about": { "en": "Interfaces that stream in from a model", "zh": "AI 流式生成组件（离线回放）" },
+    "entryNote": { "en": "Shared Rust renderer · TSX consumer source (different fixture)", "zh": "共用 Rust 渲染器 · TSX 使用示例源码（不同样例）" },
+    "consumerSource": "tests/consumer/App.tsx",
     "pages": [{ "id": "index", "entry": ".", "name": { "en": "Streaming report", "zh": "流式报告" } }]
   },
   {
     "id": "dev", "repo": "nsh-dev-ui", "dir": "examples/gallery",
     "name": "Dev UI",
     "about": { "en": "Workflows, whiteboards and developer tools", "zh": "开发组件：工作流、白板和开发者工具" },
+    "entryNote": { "en": "TSX-first · No equivalent native Rust gallery", "zh": "TSX 优先 · 暂无对应的原生 Rust 展示页" },
     "pages": [{ "id": "index", "entry": "App.tsx", "name": { "en": "Gallery", "zh": "组件" } }]
   }
 ]
